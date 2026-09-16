@@ -109,6 +109,25 @@ export async function POST(req: NextRequest) {
       "value" TEXT NOT NULL
     )`)
 
+    await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "Zone" (
+      "id" TEXT NOT NULL PRIMARY KEY,
+      "nom" TEXT NOT NULL,
+      "quartiers" TEXT NOT NULL,
+      "ordre" INTEGER NOT NULL DEFAULT 0,
+      "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`)
+
+    await prisma.$executeRawUnsafe(`CREATE TABLE IF NOT EXISTS "DelegueZone" (
+      "id" TEXT NOT NULL PRIMARY KEY,
+      "role" TEXT NOT NULL DEFAULT 'Délégué',
+      "zoneId" TEXT NOT NULL,
+      "citoyenId" TEXT NOT NULL,
+      "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      CONSTRAINT "DelegueZone_zoneId_fkey" FOREIGN KEY ("zoneId") REFERENCES "Zone" ("id") ON DELETE CASCADE ON UPDATE CASCADE,
+      CONSTRAINT "DelegueZone_citoyenId_fkey" FOREIGN KEY ("citoyenId") REFERENCES "Citoyen" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+    )`)
+    await prisma.$executeRawUnsafe(`CREATE UNIQUE INDEX IF NOT EXISTS "DelegueZone_zoneId_citoyenId_key" ON "DelegueZone"("zoneId", "citoyenId")`)
+
     return NextResponse.json({ ok: true, message: 'Tables créées avec succès' })
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 })
