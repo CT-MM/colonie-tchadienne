@@ -255,7 +255,7 @@ export default function BureauPage() {
 
   const fetchCitoyens = useCallback(async () => {
     if (citoyens.length > 0) return
-    const citRes = await fetch('/api/citoyens?limit=2000&fields=minimal')
+    const citRes = await fetch('/api/citoyens?limit=10000&fields=minimal')
     const citData = await citRes.json()
     setCitoyens(citData.citoyens || [])
   }, [citoyens.length])
@@ -569,11 +569,15 @@ export default function BureauPage() {
                                 <input type="text" placeholder="Rechercher un membre..." value={delegueSearch} onChange={e => { setDelegueSearch(e.target.value); fetchCitoyens() }} className="input-field pl-8 text-sm py-1.5" />
                                 {delegueSearch.length >= 2 && (
                                   <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-40 overflow-y-auto z-10">
-                                    {citoyens.filter(c =>
-                                      delegueSearch.length >= 2 &&
-                                      !zone.delegues?.some((d: any) => d.citoyenId === c.id) &&
-                                      (c.nom.toLowerCase().includes(delegueSearch.toLowerCase()) || c.prenom.toLowerCase().includes(delegueSearch.toLowerCase()))
-                                    ).slice(0, 10).map(c => (
+                                    {citoyens.filter(c => {
+                                      const q = delegueSearch.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+                                      const nom = (c.nom || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+                                      const prenom = (c.prenom || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+                                      const full = nom + ' ' + prenom
+                                      return delegueSearch.length >= 2 &&
+                                        !zone.delegues?.some((d: any) => d.citoyenId === c.id) &&
+                                        (nom.includes(q) || prenom.includes(q) || full.includes(q))
+                                    }).slice(0, 15).map(c => (
                                       <button key={c.id} onClick={() => handleAddDelegue(zone.id, c.id)} className="w-full text-left px-3 py-2 hover:bg-indigo-50 text-sm flex items-center gap-2">
                                         <User size={14} className="text-gray-400" />
                                         <span className="font-medium">{c.nom} {c.prenom}</span>
