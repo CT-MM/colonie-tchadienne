@@ -175,7 +175,7 @@ function CitoyensContent() {
       <tr>
         <td style="text-align:center;font-weight:600;color:#666">${i + 1}</td>
         <td style="text-align:center">
-          ${c.photo
+          ${c.photo && !(c.sexe === 'F' && !isAdmin)
             ? `<img src="${c.photo}" style="width:45px;height:45px;border-radius:50%;object-fit:cover;border:2px solid #e5e7eb" />`
             : `<div style="width:45px;height:45px;border-radius:50%;background:#f3f4f6;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#002664;font-size:14px;border:2px solid #e5e7eb">${c.prenom[0]}${c.nom[0]}</div>`
           }
@@ -598,7 +598,7 @@ ${filterDesc ? `<div class="filters">Filtres: ${filterDesc}</div>` : ''}
                     <tr key={c.id} className="border-b border-gray-50 hover:bg-gray-50/80 transition-colors">
                       <td className="p-4">
                         <div className="w-10 h-10 bg-tchad-blue/10 rounded-full overflow-hidden flex items-center justify-center">
-                          {c.photo ? (
+                          {c.photo && !(c.sexe === 'F' && !isAdmin) ? (
                             <img src={c.photo} alt="" className="w-full h-full object-cover" />
                           ) : (
                             <span className="text-tchad-blue font-semibold text-sm">

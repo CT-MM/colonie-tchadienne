@@ -101,7 +101,8 @@ export default function BureauPage() {
       <table><thead><tr><th>N°<span class="ar-th">رقم</span></th><th>Photo<span class="ar-th">صورة</span></th><th>Nom & Prénom<span class="ar-th">الاسم واللقب</span></th><th>Fonction<span class="ar-th">الوظيفة</span></th><th>Téléphone<span class="ar-th">الهاتف</span></th><th>Ville<span class="ar-th">المدينة</span></th></tr></thead><tbody>
       ${target.map((m, i) => {
         const fAr = fonctionAr[m.fonction] || m.fonction
-        return `<tr><td>${i + 1}</td><td>${m.citoyen.photo ? `<img src="${m.citoyen.photo}" class="photo"/>` : `<div class="no-photo">${m.citoyen.prenom[0]}${m.citoyen.nom[0]}</div>`}</td><td><strong>${m.citoyen.nom} ${m.citoyen.prenom}</strong></td><td>${m.fonction}<div class="fonction-ar">${fAr}</div></td><td>${m.citoyen.telephone || '—'}</td><td>${m.citoyen.ville}</td></tr>`
+        const showPhoto = m.citoyen.photo && !(m.citoyen.sexe === 'F' && !isAdmin)
+        return `<tr><td>${i + 1}</td><td>${showPhoto ? `<img src="${m.citoyen.photo}" class="photo"/>` : `<div class="no-photo">${m.citoyen.prenom[0]}${m.citoyen.nom[0]}</div>`}</td><td><strong>${m.citoyen.nom} ${m.citoyen.prenom}</strong></td><td>${m.fonction}<div class="fonction-ar">${fAr}</div></td><td>${m.citoyen.telephone || '—'}</td><td>${m.citoyen.ville}</td></tr>`
       }).join('')}
       </tbody></table>
       <div class="footer"><div>Colonie Tchadienne de la Lebombi-Leyou — Document généré automatiquement</div><div class="ar">الجالية التشادية في لبومبي-ليو — وثيقة صادرة تلقائيًا</div></div>
@@ -213,7 +214,7 @@ export default function BureauPage() {
           ${zone.delegues?.length > 0 ? `
             <table><thead><tr><th>N°</th><th>Photo</th><th>Nom & Prénom</th><th>Rôle</th><th>Téléphone</th><th>Ville / Quartier</th></tr></thead><tbody>
             ${zone.delegues.map((d: any, i: number) => `
-              <tr><td>${i + 1}</td><td>${d.citoyen.photo ? `<img src="${d.citoyen.photo}" class="photo"/>` : `<div class="no-photo">${d.citoyen.prenom[0]}${d.citoyen.nom[0]}</div>`}</td><td><strong>${d.citoyen.nom} ${d.citoyen.prenom}</strong></td><td><span class="badge">${d.role}</span></td><td>${d.citoyen.telephone || '—'}</td><td>${d.citoyen.ville}${d.citoyen.quartier ? ' — ' + d.citoyen.quartier : ''}</td></tr>
+              <tr><td>${i + 1}</td><td>${d.citoyen.photo && !(d.citoyen.sexe === 'F' && !isAdmin) ? `<img src="${d.citoyen.photo}" class="photo"/>` : `<div class="no-photo">${d.citoyen.prenom[0]}${d.citoyen.nom[0]}</div>`}</td><td><strong>${d.citoyen.nom} ${d.citoyen.prenom}</strong></td><td><span class="badge">${d.role}</span></td><td>${d.citoyen.telephone || '—'}</td><td>${d.citoyen.ville}${d.citoyen.quartier ? ' — ' + d.citoyen.quartier : ''}</td></tr>
             `).join('')}
             </tbody></table>
           ` : '<p style="color:#999;font-size:13px;margin-left:16px">Aucun délégué assigné</p>'}
@@ -526,7 +527,7 @@ export default function BureauPage() {
                           {zone.delegues.map((d: any) => (
                             <div key={d.id} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
                               <div className="w-12 h-12 rounded-xl bg-gray-200 overflow-hidden flex-shrink-0">
-                                {d.citoyen.photo ? (
+                                {d.citoyen.photo && !(d.citoyen.sexe === 'F' && !isAdmin) ? (
                                   <img src={d.citoyen.photo} alt="" className="w-full h-full object-cover" />
                                 ) : (
                                   <div className="w-full h-full flex items-center justify-center">
@@ -759,7 +760,7 @@ function MembreCard({ membre: m, index, total, isFirst, isAdmin, onDelete, onMov
 
       <div className="flex items-start gap-4">
         <div className="w-16 h-16 rounded-xl bg-gray-100 overflow-hidden flex-shrink-0">
-          {m.citoyen.photo ? (
+          {m.citoyen.photo && !(m.citoyen.sexe === 'F' && !isAdmin) ? (
             <img src={m.citoyen.photo} alt="" className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center">

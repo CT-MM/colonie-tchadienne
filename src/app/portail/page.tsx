@@ -406,7 +406,7 @@ function Dashboard({ data, activeTab, setActiveTab, onLogout }: { data: any; act
       <div className="bg-[#002664] text-white px-4 py-4 sm:px-6">
         <div className="max-w-3xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            {c.photo ? (
+            {c.photo && c.sexe !== 'F' ? (
               <img src={c.photo} alt="" className="w-10 h-10 rounded-full object-cover border-2 border-[#FECB00]" />
             ) : (
               <div className="w-10 h-10 bg-[#FECB00]/20 rounded-full flex items-center justify-center">
@@ -505,7 +505,7 @@ function TabInfos({ citoyen: c }: { citoyen: any }) {
     <div className="space-y-4">
       <div className="bg-white rounded-xl p-5 shadow-sm">
         <div className="flex items-center gap-4 mb-4">
-          {c.photo ? (
+          {c.photo && c.sexe !== 'F' ? (
             <img src={c.photo} alt="" className="w-20 h-20 rounded-xl object-cover" />
           ) : (
             <div className="w-20 h-20 bg-gray-100 rounded-xl flex items-center justify-center">
@@ -605,7 +605,7 @@ function TabBureau({ bureau }: { bureau: any[] }) {
             <div className="space-y-2">
               {members.map((m: any) => (
                 <div key={m.id} className="bg-white rounded-xl p-4 shadow-sm flex items-center gap-4">
-                  {m.citoyen?.photo ? (
+                  {m.citoyen?.photo && m.citoyen?.sexe !== 'F' ? (
                     <img src={m.citoyen.photo} alt="" className="w-14 h-14 rounded-full object-cover" />
                   ) : (
                     <div className={`w-14 h-14 ${sec.bg} rounded-full flex items-center justify-center flex-shrink-0`}>

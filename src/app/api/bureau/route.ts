@@ -10,7 +10,7 @@ export async function GET() {
   const membres = await prisma.membreBureau.findMany({
     include: {
       citoyen: {
-        select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, profession: true },
+        select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, profession: true, sexe: true },
       },
     },
     orderBy: { ordre: 'asc' },
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
     },
     include: {
       citoyen: {
-        select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, profession: true },
+        select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, profession: true, sexe: true },
       },
     },
   })

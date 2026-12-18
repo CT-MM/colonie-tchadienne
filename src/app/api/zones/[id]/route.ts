@@ -24,7 +24,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         data: { zoneId: id, citoyenId: data.citoyenId, role: data.role || 'Délégué' },
         include: {
           citoyen: {
-            select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, quartier: true },
+            select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, quartier: true, sexe: true },
           },
         },
       })
@@ -48,7 +48,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
         delegues: {
           include: {
             citoyen: {
-              select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, quartier: true },
+              select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, quartier: true, sexe: true },
             },
           },
         },

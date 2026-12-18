@@ -13,7 +13,7 @@ export async function GET() {
         delegues: {
           include: {
             citoyen: {
-              select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, quartier: true },
+              select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, quartier: true, sexe: true },
             },
           },
         },
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
         delegues: {
           include: {
             citoyen: {
-              select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, quartier: true },
+              select: { id: true, nom: true, prenom: true, telephone: true, photo: true, ville: true, quartier: true, sexe: true },
             },
           },
         },

@@ -113,7 +113,7 @@ export default function Dashboard() {
     <table><tr><th>N°</th><th>Photo</th><th>Nom & Prénom</th><th>Sexe</th><th>Ville</th><th>Téléphone</th><th>Profession</th><th>Carte séjour</th></tr>`
 
     listeData.forEach((c, i) => {
-      const photo = c.photo ? `<img src="${c.photo}" class="photo"/>` : `<div class="no-photo">${c.prenom[0]}${c.nom[0]}</div>`
+      const photo = c.photo && !(c.sexe === 'F' && !isAdmin) ? `<img src="${c.photo}" class="photo"/>` : `<div class="no-photo">${c.prenom[0]}${c.nom[0]}</div>`
       html += `<tr><td>${i + 1}</td><td>${photo}</td><td><strong>${c.nom} ${c.prenom}</strong></td><td>${c.sexe === 'M' ? 'Homme' : 'Femme'}</td><td>${c.ville}</td><td>${c.telephone || '-'}</td><td>${c.profession || '-'}</td><td>${c.carteSejour}</td></tr>`
     })
 

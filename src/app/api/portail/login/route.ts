@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     prisma.membreBureau.findMany({
       include: {
         citoyen: {
-          select: { nom: true, prenom: true, telephone: true, photo: true, ville: true, email: true },
+          select: { nom: true, prenom: true, telephone: true, photo: true, ville: true, email: true, sexe: true },
         },
       },
       orderBy: { ordre: 'asc' },

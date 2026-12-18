@@ -161,7 +161,7 @@ function CitoyenDetailContent() {
           {/* Photo & basic info */}
           <div className="card text-center">
             <div className="w-32 h-40 bg-gray-100 rounded-xl overflow-hidden mx-auto mb-4 border-2 border-gray-200">
-              {citoyen.photo ? (
+              {citoyen.photo && !(citoyen.sexe === 'F' && !isAdmin) ? (
                 <img src={citoyen.photo} alt="" className="w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
